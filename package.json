@@ -1,0 +1,13 @@
+{
+  "name": "udyam-2036",
+  "version": "1.0.0",
+  "description": "Agentic future-proofing copilot for MSMEs in Indore and Madhya Pradesh (BUILD 2036, Frontier 06)",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "npx --yes serve -l 8080 ."
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Udyam 2036: an agentic future-proofing copilot for MSMEs in Indore and Madhya Pradesh. BUILD 2036, Frontier 06.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com">
+<meta name="referrer" content="no-referrer">
+<title>Udyam 2036</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the simulator</a>
+<header class="band"><div class="wrap">
+<h1>Udyam 2036</h1>
+<p>An agentic future-proofing copilot for the MSMEs of Indore and Madhya Pradesh. Describe your business in Hindi or English. Five AI agents simulate how it fares in 2036 and write the pivot plan, with the government schemes that fund it.</p>
+<span class="mode" id="mode" role="status">Built-in agent engine (works offline)</span>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap grid">
+<section aria-labelledby="h-in">
+<h2 id="h-in">Your business</h2>
+<div class="chips" id="presets" role="group" aria-label="Sample businesses"></div>
+<p class="small">Sample businesses from Indore and MP clusters, for demonstration. They are not real firms.</p>
+<form id="f" novalidate>
+<label for="desc">Describe your business (हिंदी या English)</label>
+<textarea id="desc" maxlength="2000"></textarea>
+<div class="voice"><button class="mic" id="mic" type="button" hidden aria-pressed="false">Speak</button>
+<label class="sr" for="vlang">Voice language</label><select id="vlang"><option value="hi-IN">हिंदी</option><option value="en-IN">English (India)</option></select></div>
+<label for="inv">Or upload an invoice or product photo (needs live AI)</label>
+<input type="file" id="inv" accept="image/png,image/jpeg,image/webp">
+<div class="row">
+<div><label for="rev">Turnover (₹ lakh/yr)</label><input id="rev" type="number" min="1" max="1000000" inputmode="decimal"></div>
+<div><label for="emp">Employees</label><input id="emp" type="number" min="1" max="100000" inputmode="numeric"></div>
+<div><label for="exp">Export share %</label><input id="exp" type="number" min="0" max="100" inputmode="numeric"></div>
+<div><label for="ice">Petrol/diesel-linked sales %</label><input id="ice" type="number" min="0" max="100" inputmode="numeric"></div>
+<div><label for="dig">Digital orders %</label><input id="dig" type="number" min="0" max="100" inputmode="numeric"></div>
+<div><label for="sol">Solar power %</label><input id="sol" type="number" min="0" max="100" inputmode="numeric"></div>
+</div>
+<label for="sector">Sector (the Profiler agent detects this)</label>
+<select id="sector"></select>
+<details class="ai"><summary>Use Gemini for live AI agents (optional)</summary>
+<label for="gkey">Gemini API key</label>
+<input id="gkey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key from Google AI Studio">
+<p class="small">The key stays in this browser tab's memory only. It is never saved or sent anywhere except Google's Gemini API. Without a key, the built-in engine runs.</p>
+</details>
+<button class="btn" id="go" type="button">Run the 2036 simulation</button>
+<p class="msg" id="formmsg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section aria-labelledby="h-ag">
+<h2 id="h-ag">Agent run</h2>
+<ol class="agents" id="agents" aria-live="polite"></ol>
+</section>
+</div></div>
+
+<section class="band" id="results" hidden aria-labelledby="r-title"><div class="wrap">
+<h2 id="r-title" tabindex="-1">2036 outlook</h2>
+<div class="kpis" id="kpis"></div>
+<div class="delay"><div><label for="start" style="margin-top:0">Start the pivot in <span id="startv">2026</span></label><input type="range" id="start" min="2026" max="2032" step="1" value="2026"></div><div><div class="cost" id="cost" aria-live="polite"></div><div class="small" id="costl"></div></div></div>
+<h3>Revenue ledger, 2026 to 2036</h3>
+<div class="legend" aria-hidden="true"><span><i class="sw" style="background:var(--red)"></i>Business as usual</span><span><i class="sw" style="background:var(--green)"></i>With the Udyam 2036 pivot</span><span><i class="sw" style="background:var(--mute)"></i>No disruption</span></div>
+<div class="fig"><svg id="chart" role="img" aria-label="Revenue projection chart"></svg></div>
+<div class="two sec">
+<div><h3>Forces that hit this business by 2036</h3>
+<table class="stack"><thead><tr><th scope="col">Force</th><th scope="col">Starts</th><th scope="col">Exposure</th><th scope="col" class="n">Revenue at risk</th></tr></thead><tbody id="forces"></tbody></table></div>
+<div><h3>Pivot roadmap</h3><ol class="tl" id="road"></ol></div>
+</div>
+<div class="sec"><h3>Schemes that can fund the pivot</h3>
+<table class="stack"><thead><tr><th scope="col">Scheme</th><th scope="col">What it gives</th><th scope="col">Use it for</th></tr></thead><tbody id="schemes"></tbody></table>
+<p class="small">Eligibility and amounts change. Check each scheme on its official portal before applying.</p></div>
+<div class="sec"><h3>Owner's briefing</h3><div class="brief" id="brief" aria-live="polite"></div></div>
+<div class="sec"><h3>Seal my 2036 promise</h3>
+<p class="lede">Commit to the roadmap. Udyam 2036 seals your promise in a time capsule and checks you against it every year until 2036.</p>
+<label for="owner">Owner or unit name</label><input id="owner" value="Shree Ganesh Engineering Works" maxlength="80" style="max-width:420px">
+<button class="btn" id="seal" type="button">Seal my promise</button>
+<div id="capsule"></div></div>
+<div class="sec"><h3>Udyam Transition Passport</h3><p class="small">A bank-ready summary a lender can use to underwrite a transition loan.</p><div class="pass" id="pass"></div></div>
+</div></section>
+
+<section class="band alt" id="radar" aria-labelledby="h-radar"><div class="wrap">
+<h2 id="h-radar">MP Cluster Radar</h2>
+<p class="lede">The same agents, run across whole clusters. For MPIDC and District Industries Centres: where jobs and revenue are at risk by 2036, what the fix costs, and which schemes to push first. Unit counts are illustrative and editable.</p>
+<div class="kpis" id="rk"></div>
+<h3>Jobs at risk by 2036 without action</h3>
+<div id="rbars"></div>
+<div class="scroll sec"><table><thead><tr><th scope="col">Cluster</th><th scope="col">Sector</th><th scope="col" class="n">Units</th><th scope="col" class="n">Readiness</th><th scope="col" class="n">Jobs at risk</th><th scope="col" class="n">2036 revenue gap</th><th scope="col" class="n">Pivot investment</th></tr></thead><tbody id="rtab"></tbody></table></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Udyam 2036 · BUILD 2036, Frontier 06: The Rise of New India. Projections are scenario estimates built from sector exposure models, not forecasts for any specific firm.</div></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
